@@ -3,42 +3,35 @@
 [![Azure DevOps](https://img.shields.io/badge/Azure%20DevOps-Pipelines-0078D7?logo=azuredevops&logoColor=white)](https://azure.microsoft.com/products/devops/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Workflows-2088FF?logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-A learning notebook for CI/CD pipeline concepts, reusable patterns, troubleshooting notes and deployment checklists.
+A practical notebook for CI/CD concepts, Terraform delivery patterns, security controls and troubleshooting.
 
-## Planned knowledge areas
+## Knowledge base
 
-| Area | Topics |
+| Topic | Guide |
 |---|---|
-| Pipeline fundamentals | Triggers, stages, jobs, tasks, agents and variables |
-| Azure DevOps | YAML pipelines, service connections, environments and approvals |
-| GitHub Actions | Workflows, runners, secrets, environments and artifacts |
-| Terraform CI/CD | fmt, init, validate, plan artifacts and controlled apply |
-| Security | Secret scanning, SAST, dependency scanning and IaC scanning |
-| Release engineering | Versioning, artifact promotion, rollback and release gates |
-| Troubleshooting | Agent connectivity, permissions, YAML errors and failed tasks |
+| Azure DevOps | [Pipeline basics](docs/azure-devops/azure-pipelines-basics.md) |
+| GitHub Actions | [Workflow basics](docs/github-actions/github-actions-basics.md) |
+| Terraform | [Saved plan and apply pattern](docs/terraform/terraform-plan-apply.md) |
+| Security | [CI/CD security checklist](docs/security/pipeline-security.md) |
+| Troubleshooting | [Common pipeline errors](docs/troubleshooting/common-errors.md) |
 
-## Suggested note structure
+## Core engineering principles
 
-```text
-docs/
-├── azure-devops/
-├── github-actions/
-├── terraform-pipelines/
-├── security/
-└── troubleshooting/
-```
-
-## Working principles
-
-- Prefer reusable templates over copied pipeline logic.
-- Keep secrets in secure variable groups or federated identity.
-- Separate validation, plan, approval and deployment stages.
+- Separate validation, planning, approval and deployment.
 - Promote immutable artifacts between environments.
-- Record the root cause and verified fix for every troubleshooting note.
+- Use workload identity federation or managed identity instead of long-lived secrets.
+- Keep remote state and plan artifacts private.
+- Make security scans part of pull-request validation.
+- Record evidence and root cause for pipeline failures.
 
-## Current status
+## Suggested learning sequence
 
-This repository currently contains a landing page only. The topic list above is a proposed structure, not a claim that the notes have already been written.
+1. Understand agents, triggers, stages, jobs and variables.
+2. Build a CI-only pipeline that formats and validates Terraform.
+3. Add an IaC security scan and secret scanning.
+4. Publish a saved Terraform plan.
+5. Add a protected approval gate and apply the exact artifact.
+6. Add deployment health checks and rollback procedures.
 
 ## License
 
